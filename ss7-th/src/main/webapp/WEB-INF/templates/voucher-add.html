@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm mới Voucher</title>
+    <style>
+        .form-container { width: 350px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; font-family: Arial; }
+        .row { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { background: #28a745; color: white; padding: 10px 15px; border: none; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Tạo Voucher Mới</h2>
+    <form th:action="@{/merchant/voucher/save}" th:object="${voucher}" method="POST">
+
+        <div class="row">
+            <label>Mã Voucher:</label>
+            <input type="text" th:field="*{voucherCode}" placeholder="VD: RIKKEI50K" />
+        </div>
+
+        <div class="row">
+            <label>Số tiền giảm:</label>
+            <input type="number" th:field="*{discountAmount}" />
+        </div>
+
+        <div class="row">
+            <label>
+                <input type="checkbox" th:field="*{active}" /> Kích hoạt ngay
+            </label>
+        </div>
+
+        <button type="submit">Lưu Voucher</button>
+    </form>
+</div>
+
+</body>
+</html>
